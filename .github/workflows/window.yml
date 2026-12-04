@@ -20,6 +20,7 @@ jobs:
         run: sudo apt-get -qq update && sudo apt-get -qq install -y age
       - name: Load collection pack
         env:
+          PACK_METADATA_TOKEN: ${{ github.token }}
           PACK_REPO: ${{ secrets.PACK_REPO }}
           PACK_IDENTITY: ${{ secrets.PACK_IDENTITY }}
         run: bash load-pack.sh
