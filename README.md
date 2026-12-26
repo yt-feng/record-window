@@ -7,3 +7,5 @@ The pack is a GitHub repository with a default branch and a `run.sh OUTPUT_DIREC
 Normal runs require the pack to publish its result. If collection or publication returns a failure, the runner still uploads the sealed archive with diagnostics before reporting failure. To read a downloaded archive, create the destination and run `age -d -i identity.txt output.age | tar -xz -C destination`.
 
 For a manual connectivity check, select `verify_only`. The runner loads the pack, silently invokes `bash run.sh --verify-feed` and reports its exit status. This mode skips collection and archive upload.
+
+Refresh runs on a separate hosted machine after Window finishes on main. It loads the main pack and refreshes the most recent eligible publication, including after a degraded collection. Manual dispatch rechecks the current publication. Only stage outcomes are printed. This job does not upload an artifact.
